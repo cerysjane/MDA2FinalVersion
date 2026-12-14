@@ -207,6 +207,12 @@ public class activity_ticket_calculator extends AppCompatActivity {
             screening = "Family Discount";
         }
 
+        //Apply a 10% Student Discount
+        if (studentCount >=1  ){
+            saving = subtotal * 10/100;
+            screening = "Student Discount";
+        }
+
         // Send the ticket information to the summary page.
         Intent intent = new Intent(this, Summary.class);
 
