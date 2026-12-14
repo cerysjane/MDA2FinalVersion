@@ -1,13 +1,13 @@
 package com.example.mda2;
 
-import android.view.View;
+
 import android.widget.Button;
 import android.content.SharedPreferences;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
-import android.widget.Spinner;
+
 import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
@@ -81,12 +81,12 @@ public class activity_film_details extends AppCompatActivity {
         poster.setImageResource(filmIntent.getIntExtra("filmPoster", 0));
         poster.setContentDescription(title + " poster");
 
-        // The title stays the same even if searching changes the order of the cards.
+        // Use the film title to save and retrieve favourites.
         SharedPreferences saved = getSharedPreferences("favourites", MODE_PRIVATE);
         Button favourite = findViewById(R.id.btnFavourite);
         //check if film is saved
         if (saved.getBoolean(title, false)) {
-            favourite.setText("Removed from Favourites");
+            favourite.setText("Remove from Favourites");
         } else {
             favourite.setText("Save to Favourites");
 

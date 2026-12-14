@@ -207,9 +207,9 @@ public class activity_ticket_calculator extends AppCompatActivity {
             screening = "Family Discount";
         }
 
-        //Apply a 10% Student Discount
-        if (studentCount >=1  ){
-            saving = subtotal * 10/100;
+        // Apply a student discount if Early Bird is not selected.
+        if (studentCount > 0 && !earlyBird.isChecked()) {
+            saving = studentCount * 800 * 10 / 100;
             screening = "Student Discount";
         }
 
