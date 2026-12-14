@@ -35,46 +35,42 @@ public class MainActivity extends AppCompatActivity {
                     return insets;
                 });
 
-        // Main navigation buttons.
-        findViewById(R.id.btnFL).setOnClickListener(view ->
-                openPage(activity_film_listings.class));
+// Main navigation buttons.
+        findViewById(R.id.btnFL).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_film_listings.class);
+            startActivity(intent);
+        });
 
-        findViewById(R.id.btnTPC).setOnClickListener(view ->
-                openPage(activity_ticket_calculator.class));
+        findViewById(R.id.btnTPC).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_ticket_calculator.class);
+            startActivity(intent);
+        });
 
-        findViewById(R.id.btnCI).setOnClickListener(view ->
-                openPage(activity_cinema_info.class));
+        findViewById(R.id.btnCI).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_cinema_info.class);
+            startActivity(intent);
+        });
 
-        // Bottom navigation buttons.
-        findViewById(R.id.navInfoHome).setOnClickListener(view ->
-                openPage(activity_cinema_info.class));
+// Bottom navigation buttons.
+        findViewById(R.id.navInfoHome).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_cinema_info.class);
+            startActivity(intent);
+        });
 
-        findViewById(R.id.navCalculatorHome).setOnClickListener(view ->
-                openPage(activity_ticket_calculator.class));
+        findViewById(R.id.navCalculatorHome).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_ticket_calculator.class);
+            startActivity(intent);
+        });
 
-        findViewById(R.id.navListingsHome).setOnClickListener(view ->
-                openPage(activity_film_listings.class));
+        findViewById(R.id.navListingsHome).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_film_listings.class);
+            startActivity(intent);
+        });
 
-        // Open the same Help screen from every navigation bar.
-        findViewById(R.id.btnNavHelp).setOnClickListener(view ->
-                showHelp());
+        // Open the help page.
+        findViewById(R.id.btnNavHelp).setOnClickListener(view -> {
+            Intent intent = new Intent(this, HelpActivity.class);
+            startActivity(intent);
+        });
     }
-
-    // This method opens the page selected by the user.
-    private void openPage(Class<?> page) {
-
-        Intent intent = new Intent(this, page);
-
-        // Avoid opening unnecessary copies of the same page.
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
-                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-
-        startActivity(intent);
-    }
-
-    // Display information about how to use the app.
-    private void showHelp() {
-        startActivity(new Intent(this, HelpActivity.class));
-    }
-
 }

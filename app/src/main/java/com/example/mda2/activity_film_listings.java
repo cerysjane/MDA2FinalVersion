@@ -84,19 +84,25 @@ public class activity_film_listings extends AppCompatActivity {
         });
 
         // Open the cinema information page.
-        findViewById(R.id.navCinemaInfo).setOnClickListener(view ->
-                openPage(activity_cinema_info.class));
+        findViewById(R.id.navCinemaInfo).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_cinema_info.class);
+            startActivity(intent);
+        });
 
         // Open the ticket calculator page.
-        findViewById(R.id.navTicketCalculator).setOnClickListener(view ->
-                openPage(activity_ticket_calculator.class));
+        findViewById(R.id.navTicketCalculator).setOnClickListener(view -> {
+            Intent intent = new Intent(this, activity_ticket_calculator.class);
+            startActivity(intent);
+        });
 
-        // Disable this button as the user is already on film listings.
+        // Disable the current page button.
         findViewById(R.id.navFilmListings).setEnabled(false);
 
         // Open the help page.
-        findViewById(R.id.navHelp).setOnClickListener(view ->
-                startActivity(new Intent(this, HelpActivity.class)));
+        findViewById(R.id.navHelp).setOnClickListener(view -> {
+            Intent intent = new Intent(this, HelpActivity.class);
+            startActivity(intent);
+        });
     }
 
     @Override
@@ -199,18 +205,6 @@ public class activity_film_listings extends AppCompatActivity {
         intent.putExtra("filmRuntime", film.runtime);
         intent.putExtra("filmDescription", film.description);
         intent.putExtra("filmPoster", film.posterId);
-
-        startActivity(intent);
-    }
-
-    // Open another page using the bottom navigation.
-    private void openPage(Class<?> page) {
-
-        Intent intent = new Intent(this, page);
-
-        // Prevent multiple copies of the same page building up.
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
-                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         startActivity(intent);
     }

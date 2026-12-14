@@ -46,25 +46,23 @@ public class activity_ticket_calculator extends AppCompatActivity {
         // Open the cinema information page.
         findViewById(R.id.navCinemaInfo).setOnClickListener(view -> {
             Intent intent = new Intent(this, activity_cinema_info.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
-        // Disable the calculator navigation button.
+        // Disable the current page button.
         findViewById(R.id.navTicketCalculator).setEnabled(false);
 
         // Open the film listings page.
         findViewById(R.id.navFilmListings).setOnClickListener(view -> {
             Intent intent = new Intent(this, activity_film_listings.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
         // Open the help page.
-        findViewById(R.id.navHelp).setOnClickListener(view ->
-                startActivity(new Intent(this, HelpActivity.class)));
+        findViewById(R.id.navHelp).setOnClickListener(view -> {
+            Intent intent = new Intent(this, HelpActivity.class);
+            startActivity(intent);
+        });
 
         // Find the Early Bird checkbox.
         earlyBird = findViewById(R.id.cbEarlyBird);

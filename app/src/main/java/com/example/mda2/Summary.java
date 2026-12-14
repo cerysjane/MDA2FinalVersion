@@ -51,9 +51,10 @@ public class Summary extends AppCompatActivity {
         // Closing only this page takes me back to the quantities I already chose.
         btnBack.setOnClickListener(v -> finish());
         // This is an estimate only. Returning home does not reserve any tickets.
+
+        // Return to the home page.
         btnHome.setOnClickListener(v -> {
             Intent home = new Intent(this, MainActivity.class);
-            home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(home);
         });
     }

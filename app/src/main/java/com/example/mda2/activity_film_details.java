@@ -24,33 +24,29 @@ public class activity_film_details extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_film_details);
 
-        // Open Cinema Info when its bottom button is tapped.
+        // Open the cinema information page.
         findViewById(R.id.navCinemaInfo).setOnClickListener(view -> {
             Intent intent = new Intent(this, activity_cinema_info.class);
-            // Go back to the existing screen if it is already open.
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
-        // Open Ticket Calculator when its bottom button is tapped.
+        // Open the ticket calculator page.
         findViewById(R.id.navTicketCalculator).setOnClickListener(view -> {
             Intent intent = new Intent(this, activity_ticket_calculator.class);
-            // Go back to the existing screen if it is already open.
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
-        // Open Film Listings when its bottom button is tapped.
+        // Open the film listings page.
         findViewById(R.id.navFilmListings).setOnClickListener(view -> {
             Intent intent = new Intent(this, activity_film_listings.class);
-            // Go back to the existing screen if it is already open.
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
-        // Keep this screen underneath Help so Back restores it.
-        findViewById(R.id.navHelp).setOnClickListener(view ->
-                startActivity(new Intent(this, HelpActivity.class)));
+        // Open the help page.
+        findViewById(R.id.navHelp).setOnClickListener(view -> {
+            Intent intent = new Intent(this, HelpActivity.class);
+            startActivity(intent);
+        });
 
         // Keep the layout clear of the status and navigation bars.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
