@@ -297,35 +297,24 @@
                 android:text="Calculate Price" />
 
             <!-- Output: subtotal and final total -->
-            <LinearLayout
-                android:id="@+id/resultSummaryBox"
+            <TextView
+                android:id="@+id/tvSubtotal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="#CCFFFFFF"
-                android:orientation="horizontal"
-                android:padding="12dp">
+                android:layout_marginTop="8dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                tools:text="Subtotal: £0.00" />
 
-                <TextView
-                    android:id="@+id/tvSubtotal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Subtotal: £0.00"
-                    android:textColor="@color/black"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:id="@+id/tvFinalTotal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="end"
-                    android:text="Final Total: £0.00"
-                    android:textColor="@color/black"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvFinalTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="Total: £0.00" />
 
             <!-- Shown by Java when a discount is applied -->
             <TextView

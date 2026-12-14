@@ -33,6 +33,8 @@ public class SplashActivity extends AppCompatActivity {
         findViewById(R.id.main).postDelayed(nextPage, 1800);
     }
 
+
+
     private void openHome() {
         if (isFinishing()) return;
         startActivity(new Intent(this, MainActivity.class));

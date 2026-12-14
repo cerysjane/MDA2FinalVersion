@@ -92,7 +92,6 @@ public class activity_film_details extends AppCompatActivity {
 
         TextView offer = findViewById(R.id.tvFilmOffer);
         offer.setText(getString(R.string.offer, TicketPrice.EARLY_PERCENT));
-        String programme = filmIntent.getStringExtra("programme");
 
 
     }
