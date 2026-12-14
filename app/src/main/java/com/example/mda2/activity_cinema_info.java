@@ -23,7 +23,6 @@ public class activity_cinema_info extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_cinema_info);
 
-        // Add space so the phone's system bars don't cover the screen.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom);

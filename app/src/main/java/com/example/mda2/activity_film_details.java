@@ -1,5 +1,6 @@
 package com.example.mda2;
 
+import android.view.View;
 import android.widget.Button;
 import android.content.SharedPreferences;
 
@@ -83,12 +84,25 @@ public class activity_film_details extends AppCompatActivity {
         // The title stays the same even if searching changes the order of the cards.
         SharedPreferences saved = getSharedPreferences("favourites", MODE_PRIVATE);
         Button favourite = findViewById(R.id.btnFavourite);
-        favourite.setText(saved.getBoolean(title, false) ? "Remove from favourites" : "Save to favourites");
-        favourite.setOnClickListener(v -> {
-            boolean selected = !saved.getBoolean(title, false);
-            saved.edit().putBoolean(title, selected).apply();
-            favourite.setText(selected ? "Remove from favourites" : "Save to favourites");
+        //check if film is saved
+        if (saved.getBoolean(title, false)) {
+            favourite.setText("Removed from Favourites");
+        } else {
+            favourite.setText("Save to Favourites");
+
+        }
+        //save or remove film when button pressed
+        favourite.setOnClickListener(view -> {
+            if (saved.getBoolean(title, false)){
+                saved.edit().putBoolean(title, false).apply();
+                favourite.setText("Save to Favourites");
+            } else {
+                saved.edit().putBoolean(title, true).apply();
+                favourite.setText("Remove from Favourites");
+            }
         });
+
+
 
         TextView offer = findViewById(R.id.tvFilmOffer);
         offer.setText(getString(R.string.offer, TicketPrice.EARLY_PERCENT));

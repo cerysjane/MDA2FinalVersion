@@ -167,16 +167,10 @@ public class activity_film_listings extends AppCompatActivity {
         // Loop through each film in the array.
         for (Film film : films) {
 
-            if (favouritesOnly) {
+            if (favouritesOnly == false) {
 
-                // Only add the card if the film has been saved.
-                if (isSaved(film)) {
                     addFilmCard(filmCards, film);
-                }
-
-            } else {
-
-                // Display all films.
+                } else if (isSaved(film)) {
                 addFilmCard(filmCards, film);
             }
         }
