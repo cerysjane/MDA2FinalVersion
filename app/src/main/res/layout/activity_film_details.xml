@@ -124,37 +124,6 @@
                 android:paddingHorizontal="12dp"
                 android:textColor="#FFFFFF" />
 
-            <TextView
-                android:id="@+id/tvChoose"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:padding="10dp"
-                android:text="Choose a screening"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp" />
-
-            <Spinner
-                android:id="@+id/spTime"
-                android:contentDescription="Screening time"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:padding="10dp"
-                android:entries="@array/screenings"
-                android:background="#FFF3D1" />
-
-            <Button
-                android:id="@+id/btnDetailCalculatePrice"
-                android:layout_width="match_parent"
-                android:layout_height="59dp"
-                android:layout_marginStart="33dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="33dp"
-                android:layout_marginBottom="16dp"
-                android:backgroundTint="#851932"
-                android:textColor="#FFFFFF"
-                android:text="Calculate Price" />
         </LinearLayout>
     </ScrollView>
 

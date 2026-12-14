@@ -93,17 +93,7 @@ public class activity_film_details extends AppCompatActivity {
         TextView offer = findViewById(R.id.tvFilmOffer);
         offer.setText(getString(R.string.offer, TicketPrice.EARLY_PERCENT));
         String programme = filmIntent.getStringExtra("programme");
-        TextView choose = findViewById(R.id.tvChoose);
-        choose.setText(programme + " • Choose a screening");
-        Spinner times = findViewById(R.id.spTime);
-        // Open the ticket calculator when Calculate Price is pressed.
-        findViewById(R.id.btnDetailCalculatePrice).setOnClickListener(view -> {
-            Intent calculatorIntent = new Intent(this, activity_ticket_calculator.class);
-            calculatorIntent.putExtra("filmTitle", title);
-            calculatorIntent.putExtra("time", programme + " • " + times.getSelectedItem());
-            // Only the second screening falls between 2 pm and 5 pm.
-            calculatorIntent.putExtra("early", times.getSelectedItemPosition() == 1);
-            startActivity(calculatorIntent);
-        });
+
+
     }
 }

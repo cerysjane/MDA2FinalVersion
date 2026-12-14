@@ -50,14 +50,6 @@
                 android:contentDescription="Choose genre"
                 android:entries="@array/film_categories" />
 
-            <Button
-                android:id="@+id/btnMovieMatcher"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/find_movie_match"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#851932" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

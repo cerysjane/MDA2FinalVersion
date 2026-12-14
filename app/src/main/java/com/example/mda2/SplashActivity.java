@@ -33,13 +33,6 @@ public class SplashActivity extends AppCompatActivity {
         findViewById(R.id.main).postDelayed(nextPage, 1800);
     }
 
-    @Override
-    protected void onPause() {
-        // Cancel the timer if the user taps early or leaves the app.
-        findViewById(R.id.main).removeCallbacks(nextPage);
-        super.onPause();
-    }
-
     private void openHome() {
         if (isFinishing()) return;
         startActivity(new Intent(this, MainActivity.class));

@@ -79,14 +79,6 @@ public class activity_film_listings extends AppCompatActivity {
             lastCategory = savedInstanceState.getString("category", "All");
         }
 
-        findViewById(R.id.btnMovieMatcher).setOnClickListener(view -> {
-            favouritesOnly = false;
-            lastSearch = searchBox.getText().toString().trim();
-            lastCategory = categoryBox.getSelectedItem().toString();
-            getSystemService(InputMethodManager.class)
-                    .hideSoftInputFromWindow(searchBox.getWindowToken(), 0);
-            displayFilms();
-        });
 
         findViewById(R.id.btnClearSearch).setOnClickListener(view -> resetFilters(false));
         findViewById(R.id.btnFavourites).setOnClickListener(view -> resetFilters(true));
