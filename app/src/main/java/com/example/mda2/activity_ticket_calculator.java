@@ -199,6 +199,13 @@ public class activity_ticket_calculator extends AppCompatActivity {
         if (earlyBird.isChecked()) {
             screening = "Early Bird";
         }
+        // Apply a 40% family discount for exactly 2 adults and 2 children.
+        if (adultCount == 2 && childCount == 2
+                && studentCount == 0 && seniorCount == 0) {
+
+            saving = subtotal * 40 / 100;
+            screening = "Family Discount";
+        }
 
         // Send the ticket information to the summary page.
         Intent intent = new Intent(this, Summary.class);

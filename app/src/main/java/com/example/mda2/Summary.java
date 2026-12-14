@@ -45,7 +45,7 @@ public class Summary extends AppCompatActivity {
         tickets.setText("Adults: " + adults + "\nStudents: " + students
                 + "\nSeniors: " + seniors + "\nChildren: " + children);
         breakdown.setText("Subtotal: " + TicketPrice.money(subtotal)
-                + "\nEarly Bird saving: " + TicketPrice.money(saving));
+                + "\nSavings: " + TicketPrice.money(saving));
         total.setText("Total: " + TicketPrice.money(subtotal - saving));
 
         // Closing only this page takes me back to the quantities I already chose.

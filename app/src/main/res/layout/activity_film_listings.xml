@@ -24,31 +24,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <EditText
-                android:id="@+id/etSearch"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="#FFF4E8"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="8dp"
-                android:hint="@string/search_films_hint"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:imeOptions="actionDone"
-                android:padding="10dp"
-                android:textColor="#200A0D"
-                android:textColorHint="#65555A" />
-
             <!-- The genres in strings.xml match the ones in the film array. -->
-            <Spinner
-                android:id="@+id/spinnerCategory"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:background="#FFF4E8"
-                android:padding="10dp"
-                android:contentDescription="Choose genre"
-                android:entries="@array/film_categories" />
 
             <LinearLayout
                 android:layout_width="match_parent"
